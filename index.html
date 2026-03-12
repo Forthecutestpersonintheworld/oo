@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Châu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+height:100vh;
+overflow:hidden;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(#0f0c29,#090918,#000);
+
+cursor:pointer;
+
+transition:background 3s;
+
+}
+
+/* bầu trời sáng hơn khi phát */
+
+body.active{
+background:radial-gradient(circle at top,#2b2b6f,#090918,#000);
+}
+
+/* vignette cinema */
+
+.vignette{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:radial-gradient(circle at center,
+transparent 50%,
+rgba(0,0,0,0.7) 100%);
+
+pointer-events:none;
+
+}
+
+/* milky way */
+
+.milky{
+
+position:absolute;
+
+top:-200px;
+left:-200px;
+
+width:900px;
+height:500px;
+
+background:radial-gradient(
+ellipse at center,
+rgba(255,255,255,0.25),
+rgba(255,255,255,0.05),
+transparent 70%
+);
+
+transform:rotate(-20deg);
+
+filter:blur(40px);
+
+opacity:0.4;
+
+}
+
+/* layers sao */
+
+.starLayer{
+
+position:absolute;
+
+width:200%;
+height:200%;
+
+top:-50%;
+left:-50%;
+
+}
+
+/* sao */
+
+.star{
+
+position:absolute;
+
+width:3px;
+height:3px;
+
+background:white;
+
+border-radius:50%;
+
+animation:twinkle 3s infinite;
+
+}
+
+@keyframes twinkle{
+
+0%{opacity:0.3}
+50%{opacity:1}
+100%{opacity:0.3}
+
+}
+
+/* parallax */
+
+body.active .layer1{
+animation:skyMove 120s linear infinite;
+}
+
+body.active .layer2{
+animation:skyMove 80s linear infinite;
+}
+
+body.active .layer3{
+animation:skyMove 50s linear infinite;
+}
+
+@keyframes skyMove{
+
+from{transform:translate(0,0)}
+to{transform:translate(-300px,-200px)}
+
+}
+
+/* particles */
+
+.particle{
+
+position:absolute;
+
+width:4px;
+height:4px;
+
+background:white;
+
+border-radius:50%;
+
+box-shadow:
+0 0 6px white,
+0 0 12px white;
+
+animation:float 8s linear infinite;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+opacity:0;
+}
+
+20%{opacity:1}
+
+100%{
+transform:translateY(-400px);
+opacity:0;
+}
+
+}
+
+/* video */
+
+video{
+
+width:85vw;
+max-width:600px;
+
+border-radius:20px;
+
+opacity:0;
+
+transition:opacity 2s;
+
+pointer-events:none;
+
+position:relative;
+z-index:2;
+
+box-shadow:
+0 0 40px rgba(255,255,255,0.4),
+0 0 80px rgba(255,255,255,0.2);
+
+}
+
+/* glow */
+
+.videoGlow{
+
+position:absolute;
+
+width:650px;
+height:400px;
+
+background:radial-gradient(circle,
+rgba(255,255,255,0.3),
+transparent);
+
+filter:blur(50px);
+
+z-index:1;
+
+animation:pulse 4s infinite;
+
+}
+
+@keyframes pulse{
+
+0%{transform:scale(1)}
+50%{transform:scale(1.1)}
+100%{transform:scale(1)}
+
+}
+
+/* chữ */
+
+.message{
+
+position:absolute;
+
+top:12%;
+
+font-family:'Great Vibes', cursive;
+
+font-size:clamp(36px,6vw,70px);
+
+text-shadow:
+0 0 10px pink,
+0 0 20px pink,
+0 0 40px pink;
+
+text-align:center;
+
+color:white;
+
+}
+
+/* ===== WAVE ===== */
+
+#wave{
+
+position:absolute;
+bottom:-120px;
+
+width:100%;
+height:120px;
+
+overflow:hidden;
+
+opacity:0;
+
+transition:all 2s ease;
+
+}
+
+/* khi active */
+
+body.active #wave{
+
+bottom:0;
+opacity:1;
+
+}
+
+/* svg */
+
+#wave svg{
+
+width:200%;
+height:100%;
+
+animation:waveMove 6s linear infinite;
+
+}
+
+/* sóng chính */
+
+.wave1{
+
+fill:none;
+
+stroke:white;
+
+stroke-width:4;
+
+filter:drop-shadow(0 0 10px white)
+       drop-shadow(0 0 20px white)
+       drop-shadow(0 0 40px white);
+
+}
+
+/* sóng phụ */
+
+.wave2{
+
+fill:none;
+
+stroke:white;
+
+stroke-width:2;
+
+opacity:0.5;
+
+filter:drop-shadow(0 0 6px white)
+       drop-shadow(0 0 20px white);
+
+}
+
+/* chạy ngang */
+
+@keyframes waveMove{
+
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+
+}
+
+</style>
+</head>
+
+<body onclick="start()">
+
+<div class="milky"></div>
+
+<div class="starLayer layer1" id="layer1"></div>
+<div class="starLayer layer2" id="layer2"></div>
+<div class="starLayer layer3" id="layer3"></div>
+
+<div class="videoGlow"></div>
+
+<div class="message" id="text"></div>
+
+<video id="video" playsinline>
+<source src="1.mp4" type="video/mp4">
+</video>
+
+<!-- WAVE -->
+
+<div id="wave">
+
+<svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+
+<path class="wave1"
+d="M0 60 Q150 10 300 60 T600 60 T900 60 T1200 60 V120 H0Z"></path>
+
+<path class="wave2"
+d="M0 70 Q150 20 300 70 T600 70 T900 70 T1200 70 V120 H0Z"></path>
+
+</svg>
+
+</div>
+
+<div class="vignette"></div>
+
+<script>
+
+/* tạo sao */
+
+function createStars(layer,count){
+
+let container=document.getElementById(layer)
+
+for(let i=0;i<count;i++){
+
+let star=document.createElement("div")
+
+star.className="star"
+
+star.style.left=Math.random()*100+"%"
+star.style.top=Math.random()*100+"%"
+
+container.appendChild(star)
+
+}
+
+}
+
+createStars("layer1",60)
+createStars("layer2",80)
+createStars("layer3",100)
+
+/* particles */
+
+function particle(){
+
+let p=document.createElement("div")
+
+p.className="particle"
+
+p.style.left=Math.random()*100+"%"
+p.style.bottom="0"
+
+document.body.appendChild(p)
+
+setTimeout(()=>p.remove(),8000)
+
+}
+
+setInterval(particle,900)
+
+/* chữ viết tay */
+
+let message="Mong bé Châu luôn ngủ ngon và đáng iu 🌷"
+
+let i=0
+
+function type(){
+
+if(i<message.length){
+
+document.getElementById("text").innerHTML+=message.charAt(i)
+
+i++
+
+setTimeout(type,120)
+
+}
+
+}
+
+/* start */
+
+function start(){
+
+document.body.classList.add("active")
+
+let video=document.getElementById("video")
+
+video.style.opacity=1
+
+video.play()
+
+type()
+
+}
+
+</script>
+
+</body>
+</html>
